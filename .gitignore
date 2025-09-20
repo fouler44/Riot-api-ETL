@@ -1,0 +1,15 @@
+# Variables de entorno
+.env
+
+# Entornos virtuales
+venv
+
+# python
+__pycache__
+
+# JSON ejemplo
+example.json
+
+# Funciones olvidadas
+vault.py
+data_transformer.py
