@@ -2,6 +2,8 @@ import requests
 import time
 from config import RIOT_API_KEY
 
+TIMEOUT = 10
+
 def get_match_by_puuid(puuid, region="americas", count=20):
     """
     Obtiene una lista de IDs de partidas de un invocador.
@@ -19,7 +21,7 @@ def get_match_by_puuid(puuid, region="americas", count=20):
     params = {"count": count}
     
     try:
-        response = requests.get(url, headers=headers, params=params)
+        response = requests.get(url, headers=headers, params=params, timeout=TIMEOUT)
         response.raise_for_status()  # Lanza un error si la petición falla
         match_ids = response.json()
         print(f"Obtenidos {len(match_ids)} IDs de partidas para el PUUID: {puuid}")
@@ -46,15 +48,15 @@ def get_match_data(match_id, region="americas"):
     headers = {"X-Riot-Token": RIOT_API_KEY}
 
     try:
-        response = requests.get(url, headers=headers)
+        response = requests.get(url, headers=headers, timeout=TIMEOUT)
         response.raise_for_status()
         match_data = response.json()
         print(f"Obtenidos datos para la partida: {match_id}")
         return match_data
     except requests.exceptions.HTTPError as err:
-        if response.status_code == 429: # Límite de peticiones excedido
+        if response.status_code == 429: 
             print("Límite de peticiones excedido. Esperando 10 segundos...")
-            time.sleep(10) # Espera antes de reintentar (manejo de rate-limiting)
+            time.sleep(10) 
         print(f"Error HTTP: {err}")
     except Exception as err:
         print(f"Error inesperado: {err}")

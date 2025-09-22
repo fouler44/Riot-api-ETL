@@ -66,8 +66,8 @@ def transform_match_data(match_data):
         start_ts = coerce_int(info.get("gameStartTimestamp"), 0)
         end_ts = coerce_int(info.get("gameEndTimestamp"), 0)
         
-    if end_ts > start_ts > 0:
-        duration_seconds = (end_ts - start_ts) // 1000 # ms -> s
+        if end_ts > start_ts > 0:
+            duration_seconds = (end_ts - start_ts) // 1000 # ms -> s
         
     game_mode = clean_str(info.get("gameMode") or "UNKNOWN", max_len=50)
     patch_version = clean_str(info.get("gameVersion") or "UNKNOWN")
@@ -148,4 +148,4 @@ def transform_match_data(match_data):
     if not rows:
         print(f"Partida {match_id}: los participantes no fueron validos")
         
-    return match_info, 
+    return match_info, rows

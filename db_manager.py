@@ -43,7 +43,7 @@ def create_tables(conn):
     
     -- Tabla puente para la participación en partidas
     CREATE TABLE IF NOT EXISTS match_participation (
-        participation_id GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+        participation_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
         match_id VARCHAR(50) NOT NULL REFERENCES match(match_id) ON DELETE CASCADE,
         puuid VARCHAR(78) NOT NULL REFERENCES player(puuid) ON DELETE CASCADE,
         champion_id INTEGER    NOT NULL REFERENCES champion(champion_id),
